@@ -127,3 +127,7 @@
 ## Выпуск новой версии
 
 Тег `vX.Y.Z` запускает GitHub Actions: в `module.json` проставляются версия и ссылки на этот репозиторий, к релизу прикрепляются `module.json` и `module.zip`.
+
+## Лицензия
+
+[Apache License 2.0](LICENSE)
