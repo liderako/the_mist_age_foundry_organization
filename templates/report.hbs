@@ -1,0 +1,62 @@
+<div class="mist-org-report">
+	<h3><i class="fa-solid fa-calendar-day" inert></i> {{name}}: {{localize "MIST_ORG.Report.Days" days=days}}</h3>
+	<p class="mist-org-report-date">{{date}}</p>
+	{{#each cities}}
+	<section class="mist-org-report-city">
+		{{#if @root.network}}<h4><img src="{{img}}" alt=""> {{name}}</h4>{{/if}}
+		<ul class="mist-org-report-resources">
+			{{#each resources}}
+			<li class="{{#if negative}}negative{{/if}}"><i class="{{icon}}" inert></i> {{label}}: {{before}} → <strong>{{after}}</strong> ({{change}})</li>
+			{{/each}}
+		</ul>
+		<p>{{localize "MIST_ORG.Report.Eaten" amount=eaten}}</p>
+		{{#if yields.length}}
+		<p><strong>{{localize "MIST_ORG.Report.Yields"}}</strong></p>
+		<ul>
+			{{#each yields}}
+			<li>{{name}}: {{gains}}</li>
+			{{/each}}
+		</ul>
+		{{/if}}
+		{{#if completed.length}}
+		<p><strong>{{localize "MIST_ORG.Report.Completed"}}</strong> {{#each completed}}{{this}}{{#unless @last}}, {{/unless}}{{/each}}</p>
+		{{/if}}
+		{{#if unlocked.length}}
+		<p><strong>{{localize "MIST_ORG.Report.Unlocked"}}</strong> {{#each unlocked}}{{this}}{{#unless @last}}, {{/unless}}{{/each}}</p>
+		{{/if}}
+		{{#if features.length}}
+		<p><strong>{{localize "MIST_ORG.Report.Features"}}</strong> {{#each features}}{{this}}{{#unless @last}}, {{/unless}}{{/each}}</p>
+		{{/if}}
+		{{#if lost}}
+		<p class="negative">{{localize "MIST_ORG.Report.Lost" lost=lost}}</p>
+		{{/if}}
+	</section>
+	{{/each}}
+	{{#if hqFeatures.length}}
+	<p><strong>{{localize "MIST_ORG.Report.HeadquartersFeatures" name=name}}</strong> {{#each hqFeatures}}{{this}}{{#unless @last}}, {{/unless}}{{/each}}</p>
+	{{/if}}
+	{{#if caravans.length}}
+	<p><strong>{{localize "MIST_ORG.Report.Caravans"}}</strong></p>
+	<ul>
+		{{#each caravans}}
+		<li>{{route}}: {{cargo}}{{#if outcome}} <em>({{outcome}})</em>{{/if}}{{#if lost}} <span class="negative">{{localize "MIST_ORG.Report.Lost" lost=lost}}</span>{{/if}}</li>
+		{{/each}}
+	</ul>
+	{{/if}}
+	{{#if shipments.length}}
+	<p><strong>{{localize "MIST_ORG.Report.Shipments"}}</strong></p>
+	<ul>
+		{{#each shipments}}
+		<li class="{{#if skipped}}hint{{/if}}">{{route}}: {{text}}</li>
+		{{/each}}
+	</ul>
+	{{/if}}
+	{{#if alerts.length}}
+	<p class="negative"><strong>{{localize "MIST_ORG.Report.Alerts"}}</strong></p>
+	<ul class="negative">
+		{{#each alerts}}
+		<li>{{name}}: {{alerts}}</li>
+		{{/each}}
+	</ul>
+	{{/if}}
+</div>

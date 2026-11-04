@@ -1,0 +1,79 @@
+<section class="tab mist-org-network {{tab.cssClass}}" data-tab="network" data-group="primary">
+	{{#if isGM}}
+	<div class="mist-org-toolbar">
+		<span class="hint">{{localize "MIST_ORG.Network.DropHint"}}</span>
+		<button type="button" data-action="createCity"><i class="fa-solid fa-plus" inert></i> {{localize "MIST_ORG.Network.NewCity"}}</button>
+	</div>
+	{{/if}}
+	{{#if cities.length}}
+	<table class="mist-org-table mist-org-cities">
+		<thead>
+			<tr>
+				<th class="name">{{localize "MIST_ORG.Network.City"}}</th>
+				<th data-tooltip="MIST_ORG.People.Total"><i class="{{icons.people}}" inert></i></th>
+				<th data-tooltip="MIST_ORG.People.Free"><i class="fa-solid fa-person-walking" inert></i></th>
+				{{#each resourceLabels}}<th data-tooltip="{{label}}"><i class="{{icon}}" inert></i></th>{{/each}}
+				<th data-tooltip="MIST_ORG.Network.FoodDays"><i class="fa-solid fa-utensils" inert></i></th>
+				<th data-tooltip="MIST_ORG.Network.ProjectsHint"><i class="fa-solid fa-hammer" inert></i></th>
+				<th class="alerts">{{localize "MIST_ORG.Network.Alerts"}}</th>
+				<th></th>
+			</tr>
+		</thead>
+		<tbody>
+			{{#each cities}}
+			<tr data-city-uuid="{{uuid}}" class="{{#if alerts}}alert{{/if}}">
+				<td class="name"><a data-action="openCity"><img src="{{img}}" alt=""> {{name}}</a></td>
+				<td>{{total}}{{#if max}} / {{max}}{{/if}}</td>
+				<td class="{{#if short}}negative{{/if}}">{{free}}</td>
+				{{#each resources}}<td class="{{#if negative}}negative{{/if}}">{{value}}{{#if max}}<span class="hint"> / {{max}}</span>{{/if}}</td>{{/each}}
+				<td>{{#if (eq foodDays null)}}—{{else}}{{foodDays}}{{/if}}</td>
+				<td>{{active}}{{#if available}}<span class="hint"> + {{available}}</span>{{/if}}</td>
+				<td class="alerts negative">{{alerts}}</td>
+				<td class="controls">
+					{{#if @root.isGM}}
+					<button type="button" class="icon fa-solid fa-horse" data-action="sendCaravan" data-tooltip="MIST_ORG.Caravans.SendFrom"></button>
+					<button type="button" class="icon fa-solid fa-link-slash" data-action="detachCity" data-tooltip="MIST_ORG.Network.Detach"></button>
+					{{/if}}
+				</td>
+			</tr>
+			{{/each}}
+		</tbody>
+		<tfoot>
+			<tr>
+				<td class="name">{{localize "MIST_ORG.Network.Total"}}</td>
+				<td>{{totals.total}}</td>
+				<td>{{totals.free}}</td>
+				{{#each totals.resources}}<td>{{this}}</td>{{/each}}
+				<td></td>
+				<td>{{totals.active}}{{#if totals.available}}<span class="hint"> + {{totals.available}}</span>{{/if}}</td>
+				<td></td>
+				<td></td>
+			</tr>
+		</tfoot>
+	</table>
+	{{else}}
+	<p class="hint">{{localize "MIST_ORG.Network.NoCities"}}</p>
+	{{/if}}
+
+	<fieldset>
+		<legend>{{localize "MIST_ORG.Network.Settings"}}</legend>
+		<div class="form-group">
+			<label>{{localize "MIST_ORG.Overview.FollowTime"}}</label>
+			<div class="form-fields">
+				<input type="checkbox" name="system.followTime" {{#if system.followTime}}checked{{/if}}>
+			</div>
+			<p class="hint">{{localize "MIST_ORG.Network.FollowTimeHint"}}</p>
+		</div>
+		<div class="form-group">
+			<label>{{localize "MIST_ORG.Network.AlertFoodDays"}}</label>
+			<div class="form-fields">
+				<input type="number" name="system.alertFoodDays" value="{{system.alertFoodDays}}" min="0" step="1">
+			</div>
+		</div>
+	</fieldset>
+
+	<fieldset class="mist-org-description">
+		<legend>{{localize "MIST_ORG.Overview.Description"}}</legend>
+		<prose-mirror name="system.description" value="{{system.description}}" toggled="true">{{{enrichedDescription}}}</prose-mirror>
+	</fieldset>
+</section>

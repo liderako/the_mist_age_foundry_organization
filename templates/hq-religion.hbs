@@ -1,0 +1,26 @@
+<section class="tab mist-org-hq-religion {{tab.cssClass}}" data-tab="religion" data-group="primary">
+	{{#if religionRows.length}}
+	<table class="mist-org-table mist-org-matrix">
+		<thead>
+			<tr>
+				<th class="name">{{localize "MIST_ORG.Religion.Name"}}</th>
+				{{#each cityNames}}<th>{{this}}</th>{{/each}}
+				<th>{{localize "MIST_ORG.Network.Total"}}</th>
+				<th class="share">{{localize "MIST_ORG.Religion.Share"}}</th>
+			</tr>
+		</thead>
+		<tbody>
+			{{#each religionRows}}
+			<tr>
+				<td class="name">{{name}}</td>
+				{{#each counts}}<td class="{{#unless this}}hint{{/unless}}">{{this}}</td>{{/each}}
+				<td><strong>{{total}}</strong></td>
+				<td class="share"><div class="mist-org-bar"><span style="width: {{percent}}%"></span></div> {{percent}}%</td>
+			</tr>
+			{{/each}}
+		</tbody>
+	</table>
+	{{else}}
+	<p class="hint">{{localize "MIST_ORG.Network.NoFaiths"}}</p>
+	{{/if}}
+</section>

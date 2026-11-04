@@ -1,0 +1,26 @@
+<section class="tab mist-org-religion {{tab.cssClass}}" data-tab="religion" data-group="primary">
+	<p class="mist-org-people-summary">
+		{{localize "MIST_ORG.Religion.Counted" count=religionTotal total=people.total}}
+	</p>
+	<table class="mist-org-table">
+		<thead>
+			<tr>
+				<th class="name">{{localize "MIST_ORG.Religion.Name"}}</th>
+				<th>{{localize "MIST_ORG.Religion.Followers"}}</th>
+				<th class="share">{{localize "MIST_ORG.Religion.Share"}}</th>
+				<th></th>
+			</tr>
+		</thead>
+		<tbody>
+			{{#each religions}}
+			<tr data-entry-id="{{id}}">
+				<td class="name"><input type="text" name="lists.religions.{{id}}.name" value="{{name}}"></td>
+				<td><input type="number" name="lists.religions.{{id}}.count" value="{{count}}" min="0" step="1"></td>
+				<td class="share"><div class="mist-org-bar"><span style="width: {{percent}}%"></span></div> {{percent}}%</td>
+				<td>{{#if @root.editable}}<button type="button" class="icon fa-solid fa-trash" data-action="deleteEntry" data-list="religions" data-tooltip="MIST_ORG.Delete"></button>{{/if}}</td>
+			</tr>
+			{{/each}}
+		</tbody>
+	</table>
+	{{#if editable}}<button type="button" data-action="addEntry" data-list="religions"><i class="fa-solid fa-plus" inert></i> {{localize "MIST_ORG.Religion.Add"}}</button>{{/if}}
+</section>

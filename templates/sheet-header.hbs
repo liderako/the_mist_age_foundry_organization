@@ -1,0 +1,28 @@
+<header class="mist-org-header">
+	<img class="profile" src="{{actor.img}}" alt="{{actor.name}}" {{#if editable}}data-action="editImage" data-edit="img"{{/if}}>
+	<div class="title">
+		<input class="name" type="text" name="name" value="{{actor.name}}" placeholder="{{localize "Name"}}">
+		<div class="calendar">
+			<i class="fa-solid fa-calendar-days" inert></i> <span>{{date}}</span>
+			{{#if isGM}}
+			<button type="button" data-action="nextDay" data-tooltip="MIST_ORG.Days.NextHint"><i class="fa-solid fa-sun" inert></i> {{localize "MIST_ORG.Days.Next"}}</button>
+			<button type="button" data-action="passDays" data-tooltip="MIST_ORG.Days.PassHint"><i class="fa-solid fa-forward" inert></i></button>
+			{{/if}}
+		</div>
+		{{#if headquarters}}
+		<div class="network">
+			<a data-action="openHeadquarters" data-tooltip="MIST_ORG.Network.OpenHeadquarters"><img src="{{headquarters.img}}" alt=""> {{headquarters.name}}</a>
+			{{#if isGM}}
+			<button type="button" data-action="sendCaravan"><i class="fa-solid fa-horse" inert></i> {{localize "MIST_ORG.Caravans.SendFrom"}}</button>
+			{{/if}}
+		</div>
+		{{/if}}
+	</div>
+	<div class="summary">
+		<span data-tooltip="MIST_ORG.People.Total"><i class="{{people.icon}}" inert></i> {{people.total}}{{#if people.max}} / {{people.max}}{{/if}}</span>
+		<span class="{{#if people.short}}negative{{/if}}" data-tooltip="MIST_ORG.People.Free"><i class="fa-solid fa-person-walking" inert></i> {{people.free}}</span>
+		{{#each resources}}
+		<span class="{{#if negative}}negative{{/if}}" data-tooltip="{{label}}"><i class="{{icon}}" inert></i> {{value}}</span>
+		{{/each}}
+	</div>
+</header>

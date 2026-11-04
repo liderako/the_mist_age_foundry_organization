@@ -1,0 +1,22 @@
+<header class="mist-org-header">
+	<img class="profile" src="{{actor.img}}" alt="{{actor.name}}" {{#if editable}}data-action="editImage" data-edit="img"{{/if}}>
+	<div class="title">
+		<input class="name" type="text" name="name" value="{{actor.name}}" placeholder="{{localize "Name"}}">
+		<div class="calendar">
+			<i class="fa-solid fa-calendar-days" inert></i> <span>{{date}}</span>
+			{{#if isGM}}
+			<button type="button" data-action="nextDay" data-tooltip="MIST_ORG.Days.NextHint"><i class="fa-solid fa-sun" inert></i> {{localize "MIST_ORG.Days.Next"}}</button>
+			<button type="button" data-action="passDays" data-tooltip="MIST_ORG.Days.PassHint"><i class="fa-solid fa-forward" inert></i></button>
+			{{/if}}
+		</div>
+	</div>
+	<div class="summary">
+		<span data-tooltip="MIST_ORG.Network.Cities"><i class="fa-solid fa-city" inert></i> {{cities.length}}</span>
+		<span data-tooltip="MIST_ORG.People.Total"><i class="{{icons.people}}" inert></i> {{totals.total}}</span>
+		<span data-tooltip="MIST_ORG.People.Free"><i class="fa-solid fa-person-walking" inert></i> {{totals.free}}</span>
+		{{#each resourceLabels}}
+		<span data-tooltip="{{label}}"><i class="{{icon}}" inert></i> {{lookup @root.totals.resources @index}}</span>
+		{{/each}}
+		<span data-tooltip="MIST_ORG.Network.ActiveProjects"><i class="fa-solid fa-hammer" inert></i> {{totals.active}}</span>
+	</div>
+</header>

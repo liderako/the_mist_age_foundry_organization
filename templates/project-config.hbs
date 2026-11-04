@@ -1,0 +1,132 @@
+<section class="mist-org-project-form">
+	<div class="form-group">
+		<label>{{localize "MIST_ORG.Project.Name"}}</label>
+		<div class="form-fields">
+			<input type="text" name="name" value="{{project.name}}" required>
+		</div>
+	</div>
+	<div class="form-group">
+		<label>{{localize "MIST_ORG.Project.Image"}}</label>
+		<div class="form-fields">
+			<file-picker name="img" type="image" value="{{project.img}}"></file-picker>
+		</div>
+	</div>
+	<div class="form-group">
+		<label>{{localize "MIST_ORG.Project.Status"}}</label>
+		<div class="form-fields">
+			<select name="status">
+				{{#each statuses}}<option value="{{value}}" {{#if selected}}selected{{/if}}>{{label}}</option>{{/each}}
+			</select>
+		</div>
+	</div>
+
+	<fieldset>
+		<legend>{{localize "MIST_ORG.Project.Work"}}</legend>
+		<div class="form-group">
+			<label>{{localize "MIST_ORG.Project.Days"}}</label>
+			<div class="form-fields">
+				<input type="number" name="days" value="{{project.days}}" min="0" step="1">
+			</div>
+			<p class="hint">{{localize "MIST_ORG.Project.DaysHint"}}</p>
+		</div>
+		<div class="form-group">
+			<label>{{localize "MIST_ORG.Project.Progress"}}</label>
+			<div class="form-fields">
+				<input type="number" name="progress" value="{{project.progress}}" min="0" step="1">
+			</div>
+		</div>
+		<div class="form-group">
+			<label>{{localize "MIST_ORG.Project.Repeat"}}</label>
+			<div class="form-fields">
+				<input type="checkbox" name="repeat" {{#if project.repeat}}checked{{/if}}>
+			</div>
+			<p class="hint">{{localize "MIST_ORG.Project.RepeatHint"}}</p>
+		</div>
+		<div class="form-group">
+			<label>{{localize "MIST_ORG.Project.Workers"}}</label>
+			<div class="form-fields">
+				<input type="number" name="workers" value="{{project.workers}}" min="0" step="1">
+			</div>
+		</div>
+	</fieldset>
+
+	<fieldset>
+		<legend>{{localize "MIST_ORG.Project.Cost"}}</legend>
+		<p class="hint">{{localize "MIST_ORG.Project.CostHint"}}</p>
+		{{#each costs}}
+		<div class="form-group">
+			<label>{{label}}</label>
+			<div class="form-fields">
+				<input type="number" name="cost.{{key}}" value="{{value}}" min="0" step="any">
+			</div>
+		</div>
+		{{/each}}
+	</fieldset>
+
+	<fieldset>
+		<legend>{{localize "MIST_ORG.Project.Rewards"}}</legend>
+		<p class="hint">{{localize "MIST_ORG.Project.RewardsHint"}}</p>
+		{{#each rewards}}
+		<div class="mist-org-reward" data-mode="{{mode}}">
+			<select name="rewards.{{index}}.target">
+				{{#each targets}}<option value="{{value}}" {{#if selected}}selected{{/if}}>{{label}}</option>{{/each}}
+			</select>
+			<select name="rewards.{{index}}.mode" data-reward-mode>
+				<option value="fixed" {{#if (eq mode "fixed")}}selected{{/if}}>{{localize "MIST_ORG.Reward.Fixed"}}</option>
+				<option value="range" {{#if (eq mode "range")}}selected{{/if}}>{{localize "MIST_ORG.Reward.Range"}}</option>
+			</select>
+			<label class="fixed">{{localize "MIST_ORG.Reward.Amount"}} <input type="number" name="rewards.{{index}}.amount" value="{{amount}}" step="any"></label>
+			<label class="range">{{localize "MIST_ORG.Reward.From"}} <input type="number" name="rewards.{{index}}.min" value="{{min}}" step="any"></label>
+			<label class="range">{{localize "MIST_ORG.Reward.To"}} <input type="number" name="rewards.{{index}}.max" value="{{max}}" step="any"></label>
+			<label class="range" data-tooltip="MIST_ORG.Reward.WholeHint"><input type="checkbox" name="rewards.{{index}}.whole" {{#if whole}}checked{{/if}}> {{localize "MIST_ORG.Reward.Whole"}}</label>
+			<label data-tooltip="MIST_ORG.Reward.ChanceHint">{{localize "MIST_ORG.Reward.Chance"}} <input type="number" name="rewards.{{index}}.chance" value="{{chancePercent}}" min="0" max="100" step="1">%</label>
+			<button type="button" class="icon fa-solid fa-trash" data-action="removeReward" data-index="{{index}}" data-tooltip="MIST_ORG.Reward.Remove"></button>
+		</div>
+		{{/each}}
+		<button type="button" data-action="addReward"><i class="fa-solid fa-plus" inert></i> {{localize "MIST_ORG.Reward.Add"}}</button>
+	</fieldset>
+
+	<fieldset class="mist-org-grants">
+		<legend>{{localize "MIST_ORG.Features.Grants"}}</legend>
+		<p class="hint">{{localize "MIST_ORG.Features.GrantsHint"}}</p>
+		{{#each grants}}
+		<div class="mist-org-grant">
+			<img src="{{img}}" alt="">
+			<input type="hidden" name="grants.{{index}}.img" value="{{img}}">
+			<input type="hidden" name="grants.{{index}}.uuid" value="{{uuid}}">
+			{{#if linked}}
+			<span class="linked" data-tooltip="MIST_ORG.Features.LinkedHint"><i class="fa-solid fa-link" inert></i> {{name}}<input type="hidden" name="grants.{{index}}.name" value="{{name}}"></span>
+			{{else}}
+			<input type="text" name="grants.{{index}}.name" value="{{name}}" placeholder="{{localize "MIST_ORG.Features.Name"}}">
+			{{/if}}
+			<select name="grants.{{index}}.target">
+				{{#each targets}}<option value="{{value}}" {{#if selected}}selected{{/if}}>{{label}}</option>{{/each}}
+			</select>
+			<button type="button" class="icon fa-solid fa-trash" data-action="removeGrant" data-index="{{index}}" data-tooltip="MIST_ORG.Features.Delete"></button>
+			{{#if linked}}
+			<button type="button" class="unlink" data-action="unlinkGrant" data-index="{{index}}"><i class="fa-solid fa-link-slash" inert></i> {{localize "MIST_ORG.Features.Unlink"}}</button>
+			{{else}}
+			<textarea name="grants.{{index}}.description" rows="2" placeholder="{{localize "MIST_ORG.Features.DescriptionHint"}}">{{description}}</textarea>
+			{{/if}}
+		</div>
+		{{/each}}
+		<button type="button" data-action="addGrant"><i class="fa-solid fa-plus" inert></i> {{localize "MIST_ORG.Features.AddGrant"}}</button>
+	</fieldset>
+
+	{{#if others.length}}
+	<fieldset>
+		<legend>{{localize "MIST_ORG.Project.Unlocks"}}</legend>
+		<p class="hint">{{localize "MIST_ORG.Project.UnlocksHint"}}</p>
+		<div class="mist-org-unlocks">
+			{{#each others}}
+			<label><input type="checkbox" name="unlocks.{{id}}" {{#if checked}}checked{{/if}}> {{name}} <span class="hint">({{status}})</span></label>
+			{{/each}}
+		</div>
+	</fieldset>
+	{{/if}}
+
+	<fieldset class="mist-org-description">
+		<legend>{{localize "MIST_ORG.Project.Description"}}</legend>
+		<prose-mirror name="description" value="{{project.description}}" toggled="true">{{{enrichedDescription}}}</prose-mirror>
+	</fieldset>
+</section>

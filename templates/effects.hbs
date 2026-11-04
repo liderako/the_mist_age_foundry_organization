@@ -1,0 +1,58 @@
+<section class="tab mist-org-effects {{tab.cssClass}}" data-tab="effects" data-group="primary">
+	<p class="hint">{{localize "MIST_ORG.Effects.Hint"}}</p>
+	{{#each featureGroups}}
+	<div class="mist-org-feature-group" data-actor-uuid="{{uuid}}">
+		{{#if heading}}
+		<h3 class="mist-org-section"><img src="{{img}}" alt=""> {{heading}} <span class="count">{{effects.length}}</span></h3>
+		{{/if}}
+		{{#if editable}}
+		<div class="mist-org-toolbar">
+			<button type="button" data-action="addEffect"><i class="fa-solid fa-plus" inert></i> {{localize "MIST_ORG.Effects.Add"}}</button>
+		</div>
+		{{/if}}
+		{{#if effects.length}}
+		<ol class="mist-org-effect-list">
+			{{#each effects}}
+			<li class="mist-org-effect {{#if disabled}}disabled{{/if}}" data-effect-id="{{id}}">
+				<img src="{{img}}" alt="">
+				<span class="name">{{name}}</span>
+				<span class="hint changes">{{changes}}</span>
+				{{#if ../editable}}
+				<span class="controls">
+					<button type="button" class="icon fa-solid {{#if disabled}}fa-toggle-off{{else}}fa-toggle-on{{/if}}" data-action="toggleEffect" data-tooltip="MIST_ORG.Effects.Toggle"></button>
+					<button type="button" class="icon fa-solid fa-pen" data-action="editEffect" data-tooltip="MIST_ORG.Effects.Edit"></button>
+					<button type="button" class="icon fa-solid fa-trash" data-action="deleteEffect" data-tooltip="MIST_ORG.Effects.Delete"></button>
+				</span>
+				{{/if}}
+			</li>
+			{{/each}}
+		</ol>
+		{{else}}
+		<p class="hint">{{localize "MIST_ORG.Effects.None"}}</p>
+		{{/if}}
+		{{#if featureEffects.length}}
+		<h4 class="mist-org-effects-title"><i class="fa-solid fa-star" inert></i> {{localize "MIST_ORG.Effects.FromFeatures"}}</h4>
+		<ol class="mist-org-effect-list">
+			{{#each featureEffects}}
+			<li class="mist-org-effect {{#if disabled}}disabled{{/if}}" data-item-id="{{itemId}}">
+				<img src="{{img}}" alt="">
+				<span class="name">{{name}}</span>
+				<span class="hint changes">{{feature}}{{#if changes}} · {{changes}}{{/if}}</span>
+				{{#if ../editable}}<span class="controls"><button type="button" class="icon fa-solid fa-star" data-action="editFeature" data-tooltip="MIST_ORG.Features.Edit"></button></span>{{/if}}
+			</li>
+			{{/each}}
+		</ol>
+		{{/if}}
+	</div>
+	{{/each}}
+	<details class="mist-org-effect-keys" open>
+		<summary>{{localize "MIST_ORG.Effects.KeysTitle"}}</summary>
+		<p class="hint">{{localize "MIST_ORG.Effects.KeysHint"}}</p>
+		<ul>
+			<li><code>system.modifiers.yield.supplies</code> · <code>.materials</code> · <code>.magic</code> · <code>.people</code> — {{localize "MIST_ORG.Effects.Keys.yield"}}</li>
+			<li><code>system.modifiers.upkeep</code> — {{localize "MIST_ORG.Effects.Keys.upkeep"}}</li>
+			<li><code>system.resources.supplies.max</code> · <code>materials.max</code> · <code>magic.max</code> — {{localize "MIST_ORG.Effects.Keys.max"}}</li>
+			<li><code>system.peopleCapacity</code> — {{localize "MIST_ORG.Effects.Keys.people"}}</li>
+		</ul>
+	</details>
+</section>

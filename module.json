@@ -1,0 +1,58 @@
+{
+	"id": "mist-age-organization",
+	"title": "The Mist Age - Geopolitics",
+	"description": "Geopolitics for Daggerheart: rebel bases with supplies, materials and magic, groups of people and NPCs, religions, features and projects with workers that yield resources day by day as the world time passes; a headquarters ties the bases into a network with caravans, supply routes and one daily report.",
+	"version": "0.1.0",
+	"compatibility": {
+		"minimum": "13",
+		"verified": "14"
+	},
+	"authors": [
+		{
+			"name": "asvirido"
+		}
+	],
+	"relationships": {
+		"systems": [
+			{
+				"id": "daggerheart",
+				"type": "system"
+			}
+		]
+	},
+	"documentTypes": {
+		"Actor": {
+			"organization": {
+				"htmlFields": [
+					"description"
+				]
+			},
+			"headquarters": {
+				"htmlFields": [
+					"description"
+				]
+			}
+		}
+	},
+	"esmodules": [
+		"scripts/main.js"
+	],
+	"styles": [
+		"styles/organization.css"
+	],
+	"languages": [
+		{
+			"lang": "en",
+			"name": "English",
+			"path": "languages/en.json"
+		},
+		{
+			"lang": "ru",
+			"name": "Русский",
+			"path": "languages/ru.json"
+		}
+	],
+	"url": "",
+	"manifest": "",
+	"download": ""
+}

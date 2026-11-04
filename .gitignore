@@ -1,0 +1,6 @@
+module.zip
+module.tmp.json
+.DS_Store
+Thumbs.db
+# World-specific import data stays in the Foundry copy only.
+data/

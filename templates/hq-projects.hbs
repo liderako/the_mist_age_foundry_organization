@@ -1,0 +1,29 @@
+<section class="tab mist-org-hq-projects {{tab.cssClass}}" data-tab="projects" data-group="primary">
+	<div class="mist-org-toolbar">
+		<label>{{localize "MIST_ORG.Network.Show"}}
+			<select data-project-filter>
+				{{#each filters}}<option value="{{value}}" {{#if selected}}selected{{/if}}>{{label}}</option>{{/each}}
+			</select>
+		</label>
+	</div>
+	{{#each projectGroups}}
+	<h3 class="mist-org-section" data-city-uuid="{{uuid}}"><a data-action="openCity">{{name}}</a> <span class="count">{{projects.length}}</span></h3>
+	<table class="mist-org-table mist-org-hq-project-table" data-city-uuid="{{uuid}}">
+		<tbody>
+			{{#each projects}}
+			<tr data-project-id="{{id}}">
+				<td class="name"><img src="{{img}}" alt=""> {{name}}</td>
+				<td class="status">{{status}}</td>
+				<td class="progress">
+					{{#if ongoing}}<span class="hint">{{progress}}</span>{{else}}<div class="mist-org-bar"><span style="width: {{percent}}%"></span></div> {{progress}}{{/if}}
+				</td>
+				<td class="workers">{{#if workers}}<i class="fa-solid fa-people-carry-box" inert></i> {{workers}}{{/if}}{{#if names}}<span class="hint"> {{names}}</span>{{/if}}</td>
+				<td class="controls">{{#if ../editable}}<button type="button" class="icon fa-solid fa-copy" data-action="copyProject" data-tooltip="MIST_ORG.Project.Copy"></button><button type="button" class="icon fa-solid fa-pen" data-action="editProject" data-tooltip="MIST_ORG.Project.Edit"></button>{{/if}}</td>
+			</tr>
+			{{/each}}
+		</tbody>
+	</table>
+	{{else}}
+	<p class="hint">{{localize "MIST_ORG.Project.None"}}</p>
+	{{/each}}
+</section>

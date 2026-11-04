@@ -1,0 +1,67 @@
+<section class="tab mist-org-hq-caravans {{tab.cssClass}}" data-tab="caravans" data-group="primary">
+	<h3 class="mist-org-section">{{localize "MIST_ORG.Routes.Title"}} <span class="count">{{routes.length}}</span></h3>
+	<div class="mist-org-toolbar">
+		<span class="hint">{{localize "MIST_ORG.Routes.Hint"}}</span>
+		{{#if isGM}}<button type="button" data-action="createRoute"><i class="fa-solid fa-plus" inert></i> {{localize "MIST_ORG.Routes.New"}}</button>{{/if}}
+	</div>
+	{{#if routes.length}}
+	<table class="mist-org-table mist-org-routes">
+		<thead>
+			<tr>
+				<th class="name">{{localize "MIST_ORG.Caravans.Route"}}</th>
+				<th class="name">{{localize "MIST_ORG.Routes.EachTime"}}</th>
+				<th>{{localize "MIST_ORG.Routes.Schedule"}}</th>
+				<th>{{localize "MIST_ORG.Routes.Next"}}</th>
+				<th></th>
+			</tr>
+		</thead>
+		<tbody>
+			{{#each routes}}
+			<tr data-route-id="{{id}}" class="{{#unless active}}paused{{/unless}}">
+				<td class="name">{{from}} → {{to}}</td>
+				<td class="name">{{cargo}}{{#if reserve}}<span class="hint"> · {{localize "MIST_ORG.Routes.Keeps" reserve=reserve}}</span>{{/if}}</td>
+				<td>{{every}}, {{travel}}</td>
+				<td>{{#if active}}{{localize "MIST_ORG.Caravans.InDays" days=next}}{{else}}<span class="hint">{{localize "MIST_ORG.Routes.Paused"}}</span>{{/if}}</td>
+				<td class="controls">
+					{{#if @root.isGM}}
+					<button type="button" class="icon fa-solid {{#if active}}fa-pause{{else}}fa-play{{/if}}" data-action="toggleRoute" data-tooltip="{{#if active}}MIST_ORG.Routes.Pause{{else}}MIST_ORG.Routes.Resume{{/if}}"></button>
+					<button type="button" class="icon fa-solid fa-truck-fast" data-action="sendRouteNow" data-tooltip="MIST_ORG.Routes.SendNow"></button>
+					<button type="button" class="icon fa-solid fa-pen" data-action="editRoute" data-tooltip="MIST_ORG.Routes.Edit"></button>
+					<button type="button" class="icon fa-solid fa-trash" data-action="deleteRoute" data-tooltip="MIST_ORG.Routes.Delete"></button>
+					{{/if}}
+				</td>
+			</tr>
+			{{/each}}
+		</tbody>
+	</table>
+	{{else}}
+	<p class="hint">{{localize "MIST_ORG.Routes.None"}}</p>
+	{{/if}}
+
+	<h3 class="mist-org-section">{{localize "MIST_ORG.Caravans.OnRoad"}} <span class="count">{{caravans.length}}</span></h3>
+	<p class="hint">{{localize "MIST_ORG.Caravans.Hint"}}</p>
+	{{#if caravans.length}}
+	<table class="mist-org-table">
+		<thead>
+			<tr>
+				<th class="name">{{localize "MIST_ORG.Caravans.Route"}}</th>
+				<th class="name">{{localize "MIST_ORG.Caravans.Cargo"}}</th>
+				<th>{{localize "MIST_ORG.Caravans.Arrives"}}</th>
+				<th></th>
+			</tr>
+		</thead>
+		<tbody>
+			{{#each caravans}}
+			<tr data-caravan-id="{{id}}">
+				<td class="name">{{from}} → {{to}}</td>
+				<td class="name">{{cargo}}</td>
+				<td>{{localize "MIST_ORG.Caravans.InDays" days=left}}</td>
+				<td>{{#if @root.isGM}}<button type="button" class="icon fa-solid fa-rotate-left" data-action="cancelCaravan" data-tooltip="MIST_ORG.Caravans.Cancel"></button>{{/if}}</td>
+			</tr>
+			{{/each}}
+		</tbody>
+	</table>
+	{{else}}
+	<p class="hint">{{localize "MIST_ORG.Caravans.None"}}</p>
+	{{/if}}
+</section>

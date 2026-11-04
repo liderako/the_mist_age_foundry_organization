@@ -1,0 +1,66 @@
+<section class="tab mist-org-people {{tab.cssClass}}" data-tab="people" data-group="primary">
+	<p class="mist-org-people-summary">
+		{{localize "MIST_ORG.People.Total"}}: <strong>{{people.total}}</strong> ·
+		{{localize "MIST_ORG.People.CanWork"}}: <strong>{{people.canWork}}</strong> ·
+		{{localize "MIST_ORG.People.Working"}}: <strong>{{people.working}}</strong> ·
+		<span class="{{#if people.short}}negative{{/if}}">{{localize "MIST_ORG.People.Free"}}: <strong>{{people.free}}</strong></span>
+	</p>
+
+	<h3 class="mist-org-section">{{localize "MIST_ORG.People.Groups"}}</h3>
+	<table class="mist-org-table">
+		<thead>
+			<tr>
+				<th class="name">{{localize "MIST_ORG.People.Name"}}</th>
+				<th>{{localize "MIST_ORG.People.Count"}}</th>
+				<th>{{localize "MIST_ORG.People.Works"}}</th>
+				<th>{{localize "MIST_ORG.People.Busy"}}</th>
+				<th></th>
+			</tr>
+		</thead>
+		<tbody>
+			{{#each groups}}
+			<tr data-entry-id="{{id}}">
+				<td class="name"><input type="text" name="lists.groups.{{id}}.name" value="{{name}}"></td>
+				<td><input type="number" name="lists.groups.{{id}}.count" value="{{count}}" min="0" step="1"></td>
+				<td><input type="checkbox" name="lists.groups.{{id}}.canWork" {{#if canWork}}checked{{/if}}></td>
+				<td>{{busy}}</td>
+				<td>{{#if @root.editable}}<button type="button" class="icon fa-solid fa-trash" data-action="deleteEntry" data-list="groups" data-tooltip="MIST_ORG.Delete"></button>{{/if}}</td>
+			</tr>
+			{{/each}}
+		</tbody>
+	</table>
+	{{#if editable}}<button type="button" data-action="addEntry" data-list="groups"><i class="fa-solid fa-plus" inert></i> {{localize "MIST_ORG.People.AddGroup"}}</button>{{/if}}
+
+	<h3 class="mist-org-section">{{localize "MIST_ORG.People.Npcs"}}</h3>
+	<p class="hint">{{localize "MIST_ORG.People.DropHint"}}</p>
+	<table class="mist-org-table mist-org-npcs">
+		<thead>
+			<tr>
+				<th></th>
+				<th class="name">{{localize "MIST_ORG.People.Name"}}</th>
+				<th class="role">{{localize "MIST_ORG.People.Role"}}</th>
+				<th>{{localize "MIST_ORG.People.Works"}}</th>
+				<th>{{localize "MIST_ORG.People.Project"}}</th>
+				<th></th>
+			</tr>
+		</thead>
+		<tbody>
+			{{#each npcs}}
+			<tr data-entry-id="{{id}}" data-npc-id="{{id}}">
+				<td><img class="portrait {{#if linked}}linked{{/if}}" src="{{img}}" alt="" {{#if linked}}data-action="openNpc" data-tooltip="MIST_ORG.People.Open"{{/if}}></td>
+				<td class="name"><input type="text" name="lists.npcs.{{id}}.name" value="{{name}}"></td>
+				<td class="role"><input type="text" name="lists.npcs.{{id}}.role" value="{{role}}"></td>
+				<td><input type="checkbox" name="lists.npcs.{{id}}.canWork" {{#if canWork}}checked{{/if}}></td>
+				<td>{{project}}</td>
+				<td class="controls">
+					{{#if @root.editable}}
+					{{#if linked}}<button type="button" class="icon fa-solid fa-link-slash" data-action="unlinkNpc" data-tooltip="MIST_ORG.People.Unlink"></button>{{/if}}
+					<button type="button" class="icon fa-solid fa-trash" data-action="deleteEntry" data-list="npcs" data-tooltip="MIST_ORG.Delete"></button>
+					{{/if}}
+				</td>
+			</tr>
+			{{/each}}
+		</tbody>
+	</table>
+	{{#if editable}}<button type="button" data-action="addEntry" data-list="npcs"><i class="fa-solid fa-plus" inert></i> {{localize "MIST_ORG.People.AddNpc"}}</button>{{/if}}
+</section>

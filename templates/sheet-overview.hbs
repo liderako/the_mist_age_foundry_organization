@@ -1,0 +1,56 @@
+<section class="tab mist-org-overview {{tab.cssClass}}" data-tab="overview" data-group="primary">
+	<div class="mist-org-cards">
+		{{#each resources}}
+		<div class="mist-org-card {{#if negative}}negative{{/if}}">
+			<header><i class="{{icon}}" inert></i> {{label}}</header>
+			<div class="amount">
+				<input type="number" name="system.resources.{{key}}.value" value="{{value}}" step="any">
+				<span class="separator">/</span>
+				<input type="number" name="system.resources.{{key}}.max" value="{{max}}" min="0" step="any" placeholder="∞" data-tooltip="MIST_ORG.Overview.Capacity">
+			</div>
+			{{#if percent includeZero=true}}<div class="mist-org-bar"><span style="width: {{percent}}%"></span></div>{{/if}}
+		</div>
+		{{/each}}
+		<div class="mist-org-card {{#if people.short}}negative{{/if}}">
+			<header><i class="{{people.icon}}" inert></i> {{localize "MIST_ORG.Resources.people"}}</header>
+			<div class="amount">
+				<strong>{{people.total}}</strong>
+				<span class="separator">/</span>
+				<input type="number" name="system.peopleCapacity" value="{{system.peopleCapacity}}" min="0" step="1" placeholder="∞" data-tooltip="MIST_ORG.Overview.Capacity">
+			</div>
+			<ul class="mist-org-people-stats">
+				<li>{{localize "MIST_ORG.People.CanWork"}}: <strong>{{people.canWork}}</strong></li>
+				<li>{{localize "MIST_ORG.People.Working"}}: <strong>{{people.working}}</strong></li>
+				<li>{{localize "MIST_ORG.People.Free"}}: <strong>{{people.free}}</strong></li>
+			</ul>
+		</div>
+	</div>
+
+	<fieldset class="mist-org-upkeep">
+		<legend>{{localize "MIST_ORG.Overview.Upkeep"}}</legend>
+		<div class="form-group">
+			<label>{{localize "MIST_ORG.Overview.PerPerson"}}</label>
+			<div class="form-fields">
+				<input type="number" name="system.upkeep" value="{{system.upkeep}}" min="0" step="any">
+			</div>
+		</div>
+		{{#if bonuses}}<p class="mist-org-bonuses"><i class="fa-solid fa-wand-magic-sparkles" inert></i> {{localize "MIST_ORG.Overview.Bonuses"}}: {{bonuses}}</p>{{/if}}
+		<p>{{localize "MIST_ORG.Overview.PerDay" amount=people.upkeep}}{{#if foodDays includeZero=true}} {{localize "MIST_ORG.Overview.FoodDays" days=foodDays}}{{/if}}</p>
+		{{#if headquarters}}
+		<p class="hint">{{localize "MIST_ORG.Network.DaysByHeadquarters" name=headquarters.name}}</p>
+		{{else}}
+		<div class="form-group">
+			<label>{{localize "MIST_ORG.Overview.FollowTime"}}</label>
+			<div class="form-fields">
+				<input type="checkbox" name="system.followTime" {{#if system.followTime}}checked{{/if}}>
+			</div>
+			<p class="hint">{{localize "MIST_ORG.Overview.FollowTimeHint"}}</p>
+		</div>
+		{{/if}}
+	</fieldset>
+
+	<fieldset class="mist-org-description">
+		<legend>{{localize "MIST_ORG.Overview.Description"}}</legend>
+		<prose-mirror name="system.description" value="{{system.description}}" toggled="true">{{{enrichedDescription}}}</prose-mirror>
+	</fieldset>
+</section>
