@@ -52,7 +52,7 @@
 			"path": "languages/ru.json"
 		}
 	],
-	"url": "",
-	"manifest": "",
+	"url": "https://github.com/liderako/the_mist_age_foundry_organization",
+	"manifest": "https://github.com/liderako/the_mist_age_foundry_organization/releases/latest/download/module.json",
 	"download": ""
 }
