@@ -106,6 +106,11 @@ function addGain(report, projectId, target, amount) {
 	report.gains[target] = round((report.gains[target] ?? 0) + amount);
 }
 
+/** How many times a reward is given: once, or once for every "per" people working on the project. */
+export function peopleShare(project, reward) {
+	return reward.per > 0 ? assignedCount(project) / reward.per : 1;
+}
+
 /**
  * Adds a reward to a resource or, for "group:<id>", to that group of people, up to the capacity. The yield multiplier
  * of the resource, or of people, scales it first.
@@ -168,7 +173,7 @@ function grantRewards(data, project, random, report, rules) {
 		if (reward.chance <= 0 || (reward.chance < 1 && random() > reward.chance)) {
 			continue;
 		}
-		const amount = rollAmount(reward, random);
+		const amount = round(rollAmount(reward, random) * peopleShare(project, reward));
 		if (amount) {
 			addToTarget(data, reward.target, amount, report, project.id, rules);
 		}

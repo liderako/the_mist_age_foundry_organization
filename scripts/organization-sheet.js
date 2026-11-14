@@ -179,10 +179,11 @@ export class OrganizationSheet extends HandlebarsApplicationMixin(foundry.applic
 			...project.assigned.npcs.map(npcName)
 		];
 		const rewards = project.rewards.map(reward => {
-			const amount = reward.mode === "range" ? `${reward.min}–${reward.max}` : `${reward.amount}`;
+			const amount = reward.mode === "range" ? `+${reward.min}–${reward.max}` : (reward.amount < 0 ? `−${-reward.amount}` : `+${reward.amount}`);
 			const target = reward.target.startsWith("group:") ? groupName(reward.target.slice(6)) : resourceLabel(reward.target);
 			const chance = reward.chance < 1 ? ` (${Math.round(reward.chance * 100)}%)` : "";
-			return `+${amount} ${target}${chance}`;
+			const per = reward.per > 0 ? ` ${localize("Reward.PerText", { per: reward.per })}` : "";
+			return `${amount} ${target}${per}${chance}`;
 		});
 		return {
 			...project,

@@ -144,6 +144,9 @@
 			"Needs": "{count} needed"
 		},
 		"Reward": {
+			"Per": "Per people",
+			"PerHint": "0: the reward as it is. N: the reward for every N people on the project: −0.1 Materials per 10 people is −0.3 with 30 people. A negative reward is a cost.",
+			"PerText": "per {per} people",
 			"Fixed": "Fixed",
 			"Range": "Range",
 			"Amount": "Amount",

@@ -80,6 +80,7 @@
 			<label class="range">{{localize "MIST_ORG.Reward.To"}} <input type="number" name="rewards.{{index}}.max" value="{{max}}" step="any"></label>
 			<label class="range" data-tooltip="MIST_ORG.Reward.WholeHint"><input type="checkbox" name="rewards.{{index}}.whole" {{#if whole}}checked{{/if}}> {{localize "MIST_ORG.Reward.Whole"}}</label>
 			<label data-tooltip="MIST_ORG.Reward.ChanceHint">{{localize "MIST_ORG.Reward.Chance"}} <input type="number" name="rewards.{{index}}.chance" value="{{chancePercent}}" min="0" max="100" step="1">%</label>
+			<label data-tooltip="MIST_ORG.Reward.PerHint">{{localize "MIST_ORG.Reward.Per"}} <input type="number" name="rewards.{{index}}.per" value="{{per}}" min="0" step="1"></label>
 			<button type="button" class="icon fa-solid fa-trash" data-action="removeReward" data-index="{{index}}" data-tooltip="MIST_ORG.Reward.Remove"></button>
 		</div>
 		{{/each}}

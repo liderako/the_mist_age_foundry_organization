@@ -120,7 +120,8 @@ export class ProjectConfig extends HandlebarsApplicationMixin(ApplicationV2) {
 				min: number(reward.min),
 				max: number(reward.max),
 				whole: Boolean(reward.whole),
-				chance: Math.min(1, Math.max(0, number(reward.chance, 100) / 100))
+				chance: Math.min(1, Math.max(0, number(reward.chance, 100) / 100)),
+				per: Math.max(0, number(reward.per))
 			})),
 			unlocks: Object.entries(data.unlocks ?? {}).filter(([, checked]) => checked).map(([id]) => id),
 			grants: Object.entries(data.grants ?? {}).sort(([a], [b]) => Number(a) - Number(b)).map(([, grant]) => ({
@@ -135,7 +136,7 @@ export class ProjectConfig extends HandlebarsApplicationMixin(ApplicationV2) {
 
 	static async #onAddReward() {
 		this.#readForm();
-		this.project.rewards.push({ target: "supplies", mode: "fixed", amount: 0, min: 0, max: 0, whole: false, chance: 1 });
+		this.project.rewards.push({ target: "supplies", mode: "fixed", amount: 0, min: 0, max: 0, whole: false, chance: 1, per: 0 });
 		this.render();
 	}
 

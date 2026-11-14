@@ -44,7 +44,7 @@ export function defineOrganizationModel() {
 				// The headquarters actor this city belongs to; its days are then counted by the headquarters.
 				headquarters: new fields.StringField({ initial: "" }),
 				// Days pass with the world time (Simple Calendar or core); otherwise only the sheet's day button moves them.
-				followTime: new fields.BooleanField({ initial: true }),
+				followTime: new fields.BooleanField({ initial: false }),
 				// The last world day already counted, so each day is counted once.
 				day: new fields.NumberField({ nullable: true, initial: null, integer: true }),
 				groups: new fields.ArrayField(new fields.SchemaField({
@@ -91,7 +91,10 @@ export function defineOrganizationModel() {
 						min: number(),
 						max: number(),
 						whole: new fields.BooleanField({ initial: false }),
-						chance: number({ initial: 1, min: 0, max: 1 })
+						chance: number({ initial: 1, min: 0, max: 1 }),
+						// 0: the amount as it is; N: the amount for every N people working on the project, so 0.1 per 10
+						// people is 0.3 with 30 of them.
+						per: number({ min: 0 })
 					})),
 					// Locked projects that become available when this one is completed.
 					unlocks: new fields.ArrayField(new fields.StringField()),

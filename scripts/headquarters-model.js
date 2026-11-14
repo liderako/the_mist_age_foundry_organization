@@ -30,7 +30,7 @@ export function defineHeadquartersModel() {
 				...super.defineSchema(),
 				features: featuresField(),
 				modifiers: modifiersField(),
-				followTime: new fields.BooleanField({ initial: true }),
+				followTime: new fields.BooleanField({ initial: false }),
 				// The last day already counted for all cities of the network.
 				day: new fields.NumberField({ nullable: true, initial: null, integer: true }),
 				// A city with supplies for fewer days than this is flagged.
