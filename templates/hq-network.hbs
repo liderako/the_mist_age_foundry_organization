@@ -25,7 +25,7 @@
 				<td class="name"><a data-action="openCity"><img src="{{img}}" alt=""> {{name}}</a></td>
 				<td>{{total}}{{#if max}} / {{max}}{{/if}}</td>
 				<td class="{{#if short}}negative{{/if}}">{{free}}</td>
-				{{#each resources}}<td class="{{#if negative}}negative{{/if}}">{{value}}{{#if max}}<span class="hint"> / {{max}}</span>{{/if}}</td>{{/each}}
+				{{#each resources}}<td class="resource {{#if negative}}negative{{/if}}">{{#if ../editable}}<input type="number" class="city-resource" data-resource="{{key}}" value="{{value}}" step="any">{{else}}{{value}}{{/if}}{{#if max}}<span class="hint"> / {{max}}</span>{{/if}}</td>{{/each}}
 				<td>{{#if (eq foodDays null)}}—{{else}}{{foodDays}}{{/if}}</td>
 				<td>{{active}}{{#if available}}<span class="hint"> + {{available}}</span>{{/if}}</td>
 				<td class="alerts negative">{{alerts}}</td>

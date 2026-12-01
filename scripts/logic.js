@@ -123,23 +123,16 @@ export function peopleShare(project, reward) {
 }
 
 /**
- * Adds a reward to a resource or, for "group:<id>", to that group of people, up to the capacity. The yield multiplier
- * of the resource, or of people, scales it first.
+ * Adds a reward to a resource or, for "group:<id>", to that group of people. A resource may grow past its capacity: the
+ * sheets show it over the limit in red; people stop at the capacity. The yield multiplier of the resource, or of people,
+ * scales it first.
  */
-function addToTarget(data, target, base, report, projectId, rules) {
+function addToTarget(data, target, base, report, projectId, rules, state = { freed: 0 }) {
 	if (RESOURCES.includes(target)) {
 		const resource = data.resources[target];
-		const max = rules.max[target];
 		const amount = round(base * rules.yield[target]);
-		let added = amount;
-		if (amount > 0 && max !== null && resource.value + amount > max) {
-			added = Math.max(0, round(max - resource.value));
-		}
-		resource.value = round(resource.value + added);
-		addGain(report, projectId, target, added);
-		if (added < amount) {
-			report.lost[target] = round((report.lost[target] ?? 0) + amount - added);
-		}
+		resource.value = round(resource.value + amount);
+		addGain(report, projectId, target, amount);
 		return;
 	}
 	const group = target.startsWith("group:") && data.groups.find(entry => entry.id === target.slice(6));
@@ -149,9 +142,17 @@ function addToTarget(data, target, base, report, projectId, rules) {
 	const amount = Math.round(base * rules.yield.people);
 	let added = amount;
 	if (added > 0 && rules.peopleCapacity !== null) {
-		added = Math.max(0, Math.min(added, rules.peopleCapacity - getPopulation(data).total));
+		// Places the same project just freed are always there: smugglers retrained as fighters keep the head count.
+		const room = Math.max(rules.peopleCapacity - getPopulation(data).total, state.freed);
+		added = Math.max(0, Math.min(added, room));
+		state.freed = Math.max(0, state.freed - added);
 	}
+	const before = group.count;
 	group.count = Math.max(0, group.count + added);
+	if (added < 0) {
+		added = group.count - before;
+		state.freed -= added;
+	}
 	addGain(report, projectId, target, added);
 	if (added < amount) {
 		report.lost.people = (report.lost.people ?? 0) + amount - added;
@@ -180,14 +181,22 @@ function grantFeatures(project, report) {
 }
 
 function grantRewards(data, project, random, report, rules) {
+	const rolled = [];
 	for (const reward of project.rewards) {
 		if (reward.chance <= 0 || (reward.chance < 1 && random() > reward.chance)) {
 			continue;
 		}
 		const amount = round(rollAmount(reward, random) * peopleShare(project, reward));
 		if (amount) {
-			addToTarget(data, reward.target, amount, report, project.id, rules);
+			rolled.push({ target: reward.target, amount });
 		}
+	}
+	// What a project takes comes first, so a group it turns into another (−10 smugglers, +10 fighters) fits even at the
+	// capacity.
+	rolled.sort((a, b) => Number(a.amount > 0) - Number(b.amount > 0));
+	const state = { freed: 0 };
+	for (const { target, amount } of rolled) {
+		addToTarget(data, target, amount, report, project.id, rules, state);
 	}
 }
 
@@ -314,21 +323,11 @@ export function dispatchCaravan(data, { resources = {}, groups = [], npcs = [] }
 	return cargo;
 }
 
-/** Unloads a caravan in a city: resources up to their capacity, people into the groups of the same name. */
+/** Unloads a caravan in a city: all its resources, even past their capacity; people into the groups of the same name. */
 export function deliverCaravan(data, cargo, newId, rules = defaultRules(data)) {
 	const lost = {};
 	for (const key of RESOURCES) {
-		const amount = cargo.resources[key] ?? 0;
-		const resource = data.resources[key];
-		const max = rules.max[key];
-		let added = amount;
-		if (amount > 0 && max !== null && resource.value + amount > max) {
-			added = Math.max(0, round(max - resource.value));
-		}
-		resource.value = round(resource.value + added);
-		if (added < amount) {
-			lost[key] = round(amount - added);
-		}
+		data.resources[key].value = round(data.resources[key].value + (cargo.resources[key] ?? 0));
 	}
 	for (const { name, count, canWork } of cargo.groups) {
 		const group = data.groups.find(entry => entry.name.trim().toLowerCase() === name.trim().toLowerCase());

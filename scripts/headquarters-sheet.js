@@ -120,6 +120,8 @@ export class HeadquartersSheet extends HandlebarsApplicationMixin(foundry.applic
 				uuid: city.uuid,
 				name: city.name,
 				img: city.img,
+				// The GM edits a city's stockpiles right in the table: found or bought materials and supplies.
+				editable: city.isOwner,
 				total: population.total,
 				max: data.peopleCapacity,
 				free: population.free,
@@ -128,7 +130,8 @@ export class HeadquartersSheet extends HandlebarsApplicationMixin(foundry.applic
 					key,
 					value: data.resources[key].value,
 					max: data.resources[key].max,
-					negative: data.resources[key].value < 0
+					// Red below zero, and above the capacity, which gains may go past.
+					negative: data.resources[key].value < 0 || (data.resources[key].max !== null && data.resources[key].value > data.resources[key].max)
 				})),
 				foodDays: foodDays(data, rules),
 				active: data.projects.filter(project => project.status === "active").length,
@@ -273,6 +276,19 @@ export class HeadquartersSheet extends HandlebarsApplicationMixin(foundry.applic
 			this.#projectFilter = event.target.value;
 			this.render({ parts: ["projects"] });
 		});
+		// A stockpile typed in the network table goes to that city. The inputs have no name, so the headquarters' own form
+		// leaves them out.
+		for (const input of this.element.querySelectorAll("input.city-resource")) {
+			input.addEventListener("change", async event => {
+				event.stopPropagation();
+				const city = this.#city(input);
+				const value = Number(input.value);
+				if (!city?.isOwner || !Number.isFinite(value)) {
+					return;
+				}
+				await city.update({ [`system.resources.${input.dataset.resource}.value`]: round(value) });
+			});
+		}
 	}
 
 	/** An organization dropped here joins this network as a city. */

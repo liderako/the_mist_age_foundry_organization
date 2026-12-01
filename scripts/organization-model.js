@@ -31,7 +31,7 @@ export function defineOrganizationModel() {
 		static defineSchema() {
 			const resource = () => new fields.SchemaField({
 				value: number(),
-				// Capacity of the stockpile; gains above it are lost. Null for no limit.
+				// Capacity of the stockpile; gains may go past it, and the sheets show it over the limit in red. Null for no limit.
 				max: new fields.NumberField({ nullable: true, initial: null, min: 0 })
 			});
 			return {

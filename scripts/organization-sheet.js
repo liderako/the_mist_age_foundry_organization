@@ -111,7 +111,8 @@ export class OrganizationSheet extends HandlebarsApplicationMixin(foundry.applic
 				label: localize(`Resources.${key}`),
 				value,
 				max,
-				negative: value < 0,
+				// Red below zero, and above the capacity, which gains may go past.
+				negative: value < 0 || (max !== null && value > max),
 				percent: max ? Math.max(0, Math.min(100, Math.round(value / max * 100))) : null
 			};
 		});
