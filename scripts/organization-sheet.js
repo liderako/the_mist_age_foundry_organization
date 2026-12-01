@@ -135,7 +135,7 @@ export class OrganizationSheet extends HandlebarsApplicationMixin(foundry.applic
 			system,
 			isGM,
 			editable: this.isEditable,
-			date: currentDate(),
+			date: currentDate(headquarters ?? actor),
 			headquarters: headquarters && { name: headquarters.name, img: headquarters.img },
 			resources,
 			people: {
@@ -189,7 +189,8 @@ export class OrganizationSheet extends HandlebarsApplicationMixin(foundry.applic
 			...project,
 			ongoing: project.days === 0,
 			percent: project.days ? Math.min(100, Math.round(project.progress / project.days * 100)) : 0,
-			cost: RESOURCES.filter(key => project.cost[key]).map(key => `${project.cost[key]} ${resourceLabel(key)}`).join(", "),
+			cost: RESOURCES.filter(key => project.cost[key]).map(key => `${project.cost[key]} ${resourceLabel(key)}`).join(", ")
+				+ (project.costPer > 0 && RESOURCES.some(key => project.cost[key]) ? ` ${localize("Reward.PerText", { per: project.costPer })}` : ""),
 			rewards: rewards.join(", "),
 			assigned,
 			// An active project occupies its required workers even when nobody is named for them yet.
@@ -308,7 +309,7 @@ export class OrganizationSheet extends HandlebarsApplicationMixin(foundry.applic
 			return;
 		}
 		const data = this.document.system.toObject();
-		const shortfalls = getShortfalls(data, project);
+		const shortfalls = getShortfalls(data, project, assigned);
 		const missing = Object.entries(shortfalls).map(([key, amount]) => `${amount} ${localize(`Resources.${key}`)}`);
 		const people = Math.max(project.workers, assigned.groups.reduce((sum, group) => sum + group.count, 0) + assigned.npcs.length);
 		if (people > this.document.system.population.free) {

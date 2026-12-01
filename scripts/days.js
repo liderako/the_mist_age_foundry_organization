@@ -216,7 +216,7 @@ function citySummary(actor, before, after, report) {
 async function postReport(actor, { days, cities, caravans, shipments, alerts, hqFeatures = [] }) {
 	const content = await foundry.applications.handlebars.renderTemplate(`modules/${MODULE_ID}/templates/report.hbs`, {
 		name: actor.name,
-		date: currentDate(),
+		date: currentDate(actor),
 		days,
 		network: actor.type === HQ_TYPE,
 		cities,

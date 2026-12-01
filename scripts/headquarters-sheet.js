@@ -232,7 +232,7 @@ export class HeadquartersSheet extends HandlebarsApplicationMixin(foundry.applic
 			system: hq.system,
 			isGM,
 			editable: this.isEditable,
-			date: currentDate(),
+			date: currentDate(this.document),
 			icons: RESOURCE_ICONS,
 			resourceLabels: RESOURCES.map(key => ({ key, icon: RESOURCE_ICONS[key], label: localize(`Resources.${key}`) })),
 			cities: cityViews,

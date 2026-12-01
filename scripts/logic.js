@@ -63,12 +63,22 @@ export function getPopulation(data, { except = null, upkeep = data.upkeep } = {}
 	};
 }
 
+/**
+ * What a project costs to start with these people: its cost as it is, or for every "costPer" of them. Without people
+ * given, those already assigned count.
+ */
+export function projectCost(project, assigned = project.assigned) {
+	const share = project.costPer > 0 ? assignedCount({ assigned }) / project.costPer : 1;
+	return Object.fromEntries(RESOURCES.map(key => [key, round(project.cost[key] * share)]));
+}
+
 /** Resources a project lacks to start: {materials: 1.5} when 1.5 more materials are needed. */
-export function getShortfalls(data, project) {
+export function getShortfalls(data, project, assigned = project.assigned) {
 	const shortfalls = {};
+	const cost = projectCost(project, assigned);
 	for (const key of RESOURCES) {
-		const missing = round(project.cost[key] - data.resources[key].value);
-		if (project.cost[key] > 0 && missing > 0) {
+		const missing = round(cost[key] - data.resources[key].value);
+		if (cost[key] > 0 && missing > 0) {
 			shortfalls[key] = missing;
 		}
 	}
@@ -78,8 +88,9 @@ export function getShortfalls(data, project) {
 /** Pays a project's cost and makes it active with the given workers. */
 export function startProject(data, projectId, assigned) {
 	const project = data.projects.find(entry => entry.id === projectId);
+	const cost = projectCost(project, assigned);
 	for (const key of RESOURCES) {
-		data.resources[key].value = round(data.resources[key].value - project.cost[key]);
+		data.resources[key].value = round(data.resources[key].value - cost[key]);
 	}
 	project.status = "active";
 	project.progress = 0;

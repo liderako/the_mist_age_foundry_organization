@@ -61,6 +61,13 @@
 			</div>
 		</div>
 		{{/each}}
+		<div class="form-group">
+			<label>{{localize "MIST_ORG.Project.CostPer"}}</label>
+			<div class="form-fields">
+				<input type="number" name="costPer" value="{{project.costPer}}" min="0" step="1">
+			</div>
+			<p class="hint">{{localize "MIST_ORG.Project.CostPerHint"}}</p>
+		</div>
 	</fieldset>
 
 	<fieldset>

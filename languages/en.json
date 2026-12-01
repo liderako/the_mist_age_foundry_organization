@@ -114,6 +114,8 @@
 			"RepeatHint": "After its days the project gives its rewards and starts over instead of being completed.",
 			"Workers": "Workers",
 			"Cost": "Cost",
+			"CostPer": "Cost per people",
+			"CostPerHint": "0: the cost as it is. N: the cost for every N people you start the project with: 1 Material per 10 people is 3 with 30 people.",
 			"CostHint": "Paid once, when the project starts.",
 			"Rewards": "Rewards",
 			"RewardsHint": "Given each time the project finishes its days. A reward to a group adds people to it.",

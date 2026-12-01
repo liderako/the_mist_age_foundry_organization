@@ -113,6 +113,7 @@ export class ProjectConfig extends HandlebarsApplicationMixin(ApplicationV2) {
 			workers: Math.max(0, Math.round(number(data.workers))),
 			description: data.description ?? project.description,
 			cost: Object.fromEntries(RESOURCES.map(key => [key, Math.max(0, number(data.cost?.[key]))])),
+			costPer: Math.max(0, number(data.costPer)),
 			rewards: Object.entries(data.rewards ?? {}).sort(([a], [b]) => Number(a) - Number(b)).map(([, reward]) => ({
 				target: reward.target,
 				mode: reward.mode,
