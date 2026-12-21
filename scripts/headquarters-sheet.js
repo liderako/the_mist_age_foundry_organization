@@ -2,9 +2,10 @@ import { cancelCaravan, copyProject, deleteRoute, editRoute, sendCaravan, sendRo
 import { DEFAULT_ORG_ICON, HQ_TYPE, MODULE_ID, ORG_TYPE, PROJECT_STATUSES, RESOURCES, RESOURCE_ICONS } from "./constants.js";
 import { advanceButton, alertText, askDays, cargoText } from "./days.js";
 import { FEATURE_ACTIONS, effectViews, featureEffectViews, featureViews } from "./features.js";
-import { assignedCount, dailyFlow, foodDays, getAlerts, getPopulation, round } from "./logic.js";
-import { cityFlow, flowView, getCities, getRules, mergeFlows, networkDay } from "./network.js";
+import { assignedCount, foodDays, getAlerts, getPopulation, round } from "./logic.js";
+import { getCities, getRules, networkDay, routeFlows } from "./network.js";
 import { ProjectConfig } from "./project-config.js";
+import { StatsWindow } from "./stats.js";
 import { currentDate, worldDay } from "./time.js";
 
 const { HandlebarsApplicationMixin } = foundry.applications.api;
@@ -58,6 +59,7 @@ export class HeadquartersSheet extends HandlebarsApplicationMixin(foundry.applic
 		form: { submitOnChange: true },
 		actions: {
 			nextDay: HeadquartersSheet.#onNextDay,
+			openStats: HeadquartersSheet.#onOpenStats,
 			passDays: HeadquartersSheet.#onPassDays,
 			createCity: HeadquartersSheet.#onCreateCity,
 			openCity: HeadquartersSheet.#onOpenCity,
@@ -112,14 +114,11 @@ export class HeadquartersSheet extends HandlebarsApplicationMixin(foundry.applic
 		const cities = getCities(hq).filter(city => city.testUserPermission(game.user, "OBSERVER"));
 		const today = networkDay(hq);
 
-		const flows = [];
 		const cityViews = cities.map(city => {
 			const data = city.system;
 			const rules = getRules(city);
 			const population = getPopulation(data, { upkeep: rules.upkeep });
-			const flow = cityFlow(city, rules);
-			// The network's totals leave the supply routes out: what one base sends, another gets.
-			flows.push({ name: city.name, flow: dailyFlow(data, rules) });
+			const routes = routeFlows(city);
 			return {
 				uuid: city.uuid,
 				name: city.name,
@@ -135,13 +134,12 @@ export class HeadquartersSheet extends HandlebarsApplicationMixin(foundry.applic
 					value: data.resources[key].value,
 					max: data.resources[key].max,
 					// Red below zero, and above the capacity, which gains may go past.
-					negative: data.resources[key].value < 0 || (data.resources[key].max !== null && data.resources[key].value > data.resources[key].max),
-					flow: flowView(flow[key])
+					negative: data.resources[key].value < 0 || (data.resources[key].max !== null && data.resources[key].value > data.resources[key].max)
 				})),
-				foodDays: foodDays(data, rules),
+				foodDays: foodDays(data, rules, routes),
 				active: data.projects.filter(project => project.status === "active").length,
 				available: data.projects.filter(project => project.status === "available").length,
-				alerts: alertText(getAlerts(data, hq.system.alertFoodDays, rules))
+				alerts: alertText(getAlerts(data, hq.system.alertFoodDays, rules, routes))
 			};
 		});
 		const totals = {
@@ -149,10 +147,7 @@ export class HeadquartersSheet extends HandlebarsApplicationMixin(foundry.applic
 			free: sum(cityViews.map(city => city.free)),
 			active: sum(cityViews.map(city => city.active)),
 			available: sum(cityViews.map(city => city.available)),
-			resources: RESOURCES.map(key => ({
-				value: round(sum(cities.map(city => city.system.resources[key].value))),
-				flow: flowView(mergeFlows(flows.map(({ name, flow }) => ({ name, entry: flow[key] }))))
-			}))
+			resources: RESOURCES.map(key => round(sum(cities.map(city => city.system.resources[key].value))))
 		};
 
 		const filter = this.#projectFilter;
@@ -325,6 +320,10 @@ export class HeadquartersSheet extends HandlebarsApplicationMixin(foundry.applic
 	#city(target) {
 		const uuid = target.closest("[data-city-uuid]").dataset.cityUuid;
 		return fromUuidSync(uuid, { strict: false });
+	}
+
+	static #onOpenStats() {
+		StatsWindow.open(this.document);
 	}
 
 	static async #onNextDay() {

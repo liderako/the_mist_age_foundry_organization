@@ -1,7 +1,7 @@
 import { HQ_TYPE, MODULE_ID, ORG_TYPE, RESOURCES, RESOURCE_ICONS } from "./constants.js";
 import { advanceDays, deliverCaravan, dispatchCaravan, emptyReport, getAlerts, isEmptyCargo, mergeReport, round, routeLoad } from "./logic.js";
 import { grantItems } from "./features.js";
-import { getCities, getHeadquarters, getRules, networkDay } from "./network.js";
+import { getCities, getHeadquarters, getRules, networkDay, routeFlows } from "./network.js";
 import { currentDate, secondsPerDay, worldDay } from "./time.js";
 
 // Day counts are applied one after another, so overlapping time changes never count a day twice.
@@ -144,7 +144,7 @@ export async function passNetworkDays(hq, days, { day = null } = {}) {
 					: "",
 			lost: lost && Object.keys(lost).length ? lostText(lost) : ""
 		})),
-		alerts: states.map(state => ({ name: state.actor.name, alerts: alertText(getAlerts(state.data, hq.system.alertFoodDays, state.rules)) })).filter(entry => entry.alerts)
+		alerts: states.map(state => ({ name: state.actor.name, alerts: alertText(getAlerts(state.data, hq.system.alertFoodDays, state.rules, routeFlows(state.actor))) })).filter(entry => entry.alerts)
 	});
 }
 

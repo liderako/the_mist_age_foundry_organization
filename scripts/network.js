@@ -1,5 +1,5 @@
 import { HQ_TYPE, ORG_TYPE, RESOURCES } from "./constants.js";
-import { dailyFlow, round } from "./logic.js";
+import { dailyFlow } from "./logic.js";
 import { worldDay } from "./time.js";
 
 /** The headquarters a city belongs to, or null for a city on its own. */
@@ -96,38 +96,3 @@ export function cityFlow(city, rules = getRules(city)) {
 	return dailyFlow(city.system, rules, routeFlows(city));
 }
 
-function signed(amount) {
-	return amount > 0 ? `+${amount}` : `${amount}`;
-}
-
-function escape(text) {
-	return String(text).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
-}
-
-/**
- * How a flow entry shows on the sheets: "+0.65" gained and "−0.6" spent a day, the change, and a tooltip with each source.
- * Null when nothing comes in or goes out.
- */
-export function flowView(entry) {
-	if (!entry.sources.length) {
-		return null;
-	}
-	const name = source => source === "upkeep" ? game.i18n.localize("MIST_ORG.Overview.Upkeep") : source;
-	const lines = [...entry.sources].sort((a, b) => b.amount - a.amount)
-		.map(source => `${escape(name(source.name))}: <strong>${signed(source.amount)}</strong>`);
-	return {
-		gain: entry.gain,
-		spend: entry.spend,
-		net: signed(entry.net),
-		negative: entry.net < 0,
-		tooltip: `<p><strong>${game.i18n.localize("MIST_ORG.Flow.Title")}: ${signed(entry.net)}</strong></p><p>${lines.join("<br>")}</p>`
-	};
-}
-
-/** The flows of several cities as one, for the network's totals: each city is a source with its daily change. */
-export function mergeFlows(cities) {
-	const sources = cities.filter(({ entry }) => entry.sources.length).map(({ name, entry }) => ({ name, amount: entry.net }));
-	const gain = round(cities.reduce((total, { entry }) => total + entry.gain, 0));
-	const spend = round(cities.reduce((total, { entry }) => total + entry.spend, 0));
-	return { gain, spend, net: round(gain - spend), sources };
-}

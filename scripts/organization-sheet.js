@@ -3,8 +3,9 @@ import { MODULE_ID, PROJECT_STATUSES, RESOURCES, RESOURCE_ICONS } from "./consta
 import { advanceButton, askDays } from "./days.js";
 import { FEATURE_ACTIONS, effectViews, featureEffectViews, featureViews } from "./features.js";
 import { assignedCount, foodDays, getPopulation, getShortfalls, round, startProject } from "./logic.js";
-import { cityFlow, flowView, getHeadquarters, getRules } from "./network.js";
+import { getHeadquarters, getRules, routeFlows } from "./network.js";
 import { ProjectConfig } from "./project-config.js";
+import { StatsWindow } from "./stats.js";
 import { currentDate } from "./time.js";
 import { chooseWorkers } from "./workers.js";
 
@@ -44,6 +45,7 @@ export class OrganizationSheet extends HandlebarsApplicationMixin(foundry.applic
 		form: { submitOnChange: true },
 		actions: {
 			nextDay: OrganizationSheet.#onNextDay,
+			openStats: OrganizationSheet.#onOpenStats,
 			passDays: OrganizationSheet.#onPassDays,
 			createProject: OrganizationSheet.#onCreateProject,
 			editProject: OrganizationSheet.#onEditProject,
@@ -102,8 +104,6 @@ export class OrganizationSheet extends HandlebarsApplicationMixin(foundry.applic
 		const groupName = id => system.groups.find(group => group.id === id)?.name ?? "?";
 		const npcName = id => system.npcs.find(npc => npc.id === id)?.name ?? "?";
 		const projectName = id => system.projects.find(project => project.id === id)?.name ?? "";
-		// Gained and spent on an average day: projects, food and supply routes.
-		const flow = cityFlow(actor, rules);
 
 		const resources = RESOURCES.map(key => {
 			const { value, max } = system.resources[key];
@@ -115,8 +115,7 @@ export class OrganizationSheet extends HandlebarsApplicationMixin(foundry.applic
 				max,
 				// Red below zero, and above the capacity, which gains may go past.
 				negative: value < 0 || (max !== null && value > max),
-				percent: max ? Math.max(0, Math.min(100, Math.round(value / max * 100))) : null,
-				flow: flowView(flow[key])
+				percent: max ? Math.max(0, Math.min(100, Math.round(value / max * 100))) : null
 			};
 		});
 		const isGM = game.user.isGM;
@@ -146,10 +145,9 @@ export class OrganizationSheet extends HandlebarsApplicationMixin(foundry.applic
 				icon: RESOURCE_ICONS.people,
 				...population,
 				max: system.peopleCapacity,
-				short: population.free < 0,
-				flow: flowView(flow.people)
+				short: population.free < 0
 			},
-			foodDays: foodDays(system, rules),
+			foodDays: foodDays(system, rules, routeFlows(actor)),
 			bonuses: bonusesText(rules, system.upkeep),
 			sections,
 			groups: system.groups.map(group => ({ ...group, busy: population.busyGroups[group.id] ?? 0 })),
@@ -270,6 +268,10 @@ export class OrganizationSheet extends HandlebarsApplicationMixin(foundry.applic
 		const projects = this.document.system.toObject().projects;
 		Object.assign(projects.find(project => project.id === id), changes);
 		await this.document.update({ "system.projects": projects });
+	}
+
+	static #onOpenStats() {
+		StatsWindow.open(this.document);
 	}
 
 	static async #onNextDay() {

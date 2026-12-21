@@ -803,27 +803,44 @@
 	justify-self: start;
 }
 
-/* Gained and spent per day */
-.mist-org-flow {
-	font-size: var(--font-size-12, 12px);
-	text-align: center;
-	white-space: nowrap;
-	cursor: help;
+/* Statistics window */
+.mist-org-stats-body {
+	padding: 8px;
 }
 
-.mist-org-flow .gain {
+.mist-org-stats-body h3 {
+	margin: 12px 0 4px;
+}
+
+.mist-org-stats-body h3 img,
+.mist-org-stats-table td.name img {
+	width: 24px;
+	height: 24px;
+	vertical-align: middle;
+	border: none;
+}
+
+.mist-org-stats-table td,
+.mist-org-stats-table th {
+	white-space: nowrap;
+}
+
+.mist-org-stats-table tbody tr:nth-child(even) {
+	background: light-dark(rgba(0, 0, 0, 0.04), rgba(255, 255, 255, 0.04));
+}
+
+.mist-org-stats-table tfoot tr:first-child td {
+	border-top: 1px solid var(--mist-org-line);
+}
+
+.mist-org-stats-table tr.net td {
+	font-weight: bold;
+}
+
+.mist-org-stats-table .gain {
 	color: light-dark(#2e7d32, #7fd17f);
 }
 
-.mist-org-flow .spend {
+.mist-org-stats-table .spend {
 	color: light-dark(#a8261b, #e5574a);
-}
-
-.mist-org-flow .net {
-	opacity: 0.8;
-}
-
-.mist-org-flow.negative .net {
-	color: light-dark(#a8261b, #e5574a);
-	opacity: 1;
 }

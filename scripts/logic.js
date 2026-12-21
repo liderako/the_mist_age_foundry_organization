@@ -328,16 +328,22 @@ export function dailyFlow(data, rules = defaultRules(data), others = []) {
 	return flow;
 }
 
-/** Whole days the supplies last at the current upkeep, or null when nobody eats. */
-export function foodDays(data, rules = defaultRules(data)) {
-	const { upkeep } = getPopulation(data, { upkeep: rules.upkeep });
-	return upkeep > 0 ? Math.max(0, Math.floor(data.resources.supplies.value / upkeep)) : null;
+/**
+ * Whole days the supplies last on an average day: food eaten against what projects and the other flows given (supply
+ * routes) bring. Null when they do not shrink. With onlyFood, the projects and routes are left out.
+ */
+export function foodDays(data, rules = defaultRules(data), others = [], { onlyFood = false } = {}) {
+	const loss = onlyFood ? getPopulation(data, { upkeep: rules.upkeep }).upkeep : -dailyFlow(data, rules, others).supplies.net;
+	return loss > 0 ? Math.max(0, Math.floor(data.resources.supplies.value / loss)) : null;
 }
 
-/** What needs the GM's attention in a city: few or no supplies, more work than workers, more people than room. */
-export function getAlerts(data, minFoodDays, rules = defaultRules(data)) {
+/**
+ * What needs the GM's attention in a city: few or no supplies (counting what projects and the other flows given bring),
+ * more work than workers, more people than room.
+ */
+export function getAlerts(data, minFoodDays, rules = defaultRules(data), others = []) {
 	const population = getPopulation(data, { upkeep: rules.upkeep });
-	const days = foodDays(data, rules);
+	const days = foodDays(data, rules, others);
 	const alerts = [];
 	if (data.resources.supplies.value < 0) {
 		alerts.push("starving");

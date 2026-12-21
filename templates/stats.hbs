@@ -1,0 +1,77 @@
+<section class="mist-org-stats-body">
+	<p class="hint">{{localize "MIST_ORG.Stats.Hint"}}</p>
+
+	{{#if network}}
+	<h3>{{localize "MIST_ORG.Stats.Network"}}</h3>
+	<table class="mist-org-table mist-org-stats-table">
+		<thead>
+			<tr>
+				<th class="name">{{localize "MIST_ORG.Network.City"}}</th>
+				{{#each columns}}<th><i class="{{icon}}" inert></i> {{label}}</th>{{/each}}
+			</tr>
+		</thead>
+		<tbody>
+			{{#each network.rows}}
+			<tr data-city-uuid="{{uuid}}">
+				<td class="name"><a data-action="openCity"><img src="{{img}}" alt=""> {{name}}</a></td>
+				{{#each cells}}<td class="{{css}}">{{text}}</td>{{/each}}
+			</tr>
+			{{/each}}
+		</tbody>
+		<tfoot>
+			<tr class="net">
+				<td class="name">{{localize "MIST_ORG.Stats.Net"}}</td>
+				{{#each network.total}}<td class="{{css}}">{{text}}</td>{{/each}}
+			</tr>
+		</tfoot>
+	</table>
+	{{/if}}
+
+	{{#each cities}}
+	{{#if ../isHq}}<h3 data-city-uuid="{{uuid}}"><a data-action="openCity"><img src="{{img}}" alt=""> {{name}}</a></h3>{{/if}}
+	<table class="mist-org-table mist-org-stats-table">
+		<thead>
+			<tr>
+				<th class="name">{{localize "MIST_ORG.Stats.Source"}}</th>
+				{{#each ../columns}}<th><i class="{{icon}}" inert></i> {{label}}</th>{{/each}}
+			</tr>
+		</thead>
+		<tbody>
+			{{#each table.rows}}
+			<tr>
+				<td class="name">{{name}}</td>
+				{{#each cells}}<td class="{{css}}">{{text}}</td>{{/each}}
+			</tr>
+			{{else}}
+			<tr><td class="name hint" colspan="5">{{localize "MIST_ORG.Stats.Empty"}}</td></tr>
+			{{/each}}
+		</tbody>
+		<tfoot>
+			<tr>
+				<td class="name">{{localize "MIST_ORG.Stats.Gain"}}</td>
+				{{#each table.gain}}<td class="{{css}}">{{text}}</td>{{/each}}
+			</tr>
+			<tr>
+				<td class="name">{{localize "MIST_ORG.Stats.Spend"}}</td>
+				{{#each table.spend}}<td class="{{css}}">{{text}}</td>{{/each}}
+			</tr>
+			<tr class="net">
+				<td class="name">{{localize "MIST_ORG.Stats.Net"}}</td>
+				{{#each table.net}}<td class="{{css}}">{{text}}</td>{{/each}}
+			</tr>
+			<tr>
+				<td class="name">{{localize "MIST_ORG.Stats.Stock"}}</td>
+				{{#each table.stock}}<td>{{this}}</td>{{/each}}
+			</tr>
+			<tr>
+				<td class="name">{{localize "MIST_ORG.Stats.Lasts"}}</td>
+				{{#each table.lasts}}<td class="spend">{{this}}</td>{{/each}}
+			</tr>
+			<tr>
+				<td class="name hint">{{localize "MIST_ORG.Stats.OnlyFood"}}</td>
+				{{#each table.onlyFood}}<td class="hint">{{this}}</td>{{/each}}
+			</tr>
+		</tfoot>
+	</table>
+	{{/each}}
+</section>

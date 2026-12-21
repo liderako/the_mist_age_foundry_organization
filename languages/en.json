@@ -63,11 +63,12 @@
 			"Upkeep": "Food",
 			"PerPerson": "Supplies per person per day",
 			"PerDay": "Everyone eats {amount} supplies per day.",
-			"FoodDays": "Enough for {days} days.",
+			"FoodDays": "With what projects bring, enough for {days} days.",
 			"FollowTime": "Days follow the world time",
 			"FollowTimeHint": "Each day that passes in the calendar (Simple Calendar or the core time) is a day for the projects. Turn off to move days only with the Next day button.",
 			"Description": "Description",
-			"Bonuses": "Effects"
+			"Bonuses": "Effects",
+			"FoodLasts": "Projects bring at least as much as everyone eats."
 		},
 		"People": {
 			"Total": "People",
@@ -191,7 +192,7 @@
 			"NewCity": "New base",
 			"CityName": "Name",
 			"Create": "Create",
-			"FoodDays": "Days of food",
+			"FoodDays": "Days of supplies, with what projects bring",
 			"ProjectsHint": "Active projects + available ones",
 			"Alerts": "Attention",
 			"Detach": "Remove from the network",
@@ -310,9 +311,19 @@
 			"Hint": "Effects change how a place works: food, what projects bring, capacities. A headquarters' effects reach every base of its network.",
 			"FromFeatures": "From features"
 		},
-		"Flow": {
-			"Title": "Per day, on average",
-			"PerDay": "/ day"
+		"Stats": {
+			"Button": "Statistics",
+			"Title": "Statistics: {name}",
+			"Hint": "What comes in and goes out on an average day: a project's reward is spread over the days of its cycle, a range counts by its middle, with its chance. Supply routes count what they carry when there is enough.",
+			"Network": "Network (supply routes between bases left out)",
+			"Source": "Source",
+			"Gain": "Gained per day",
+			"Spend": "Spent per day",
+			"Net": "Change per day",
+			"Stock": "Now",
+			"Lasts": "Runs out in (days)",
+			"Empty": "Nothing comes in or goes out.",
+			"OnlyFood": "Days of supplies, food only"
 		}
 	}
 }
