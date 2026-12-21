@@ -267,6 +267,67 @@ export function mergeReport(target, source) {
 	return target;
 }
 
+/** The amount a reward gives on average: its amount, or the middle of its range, times its chance. */
+function averageAmount(reward) {
+	if (reward.chance <= 0) {
+		return 0;
+	}
+	if (reward.mode !== "range") {
+		return reward.amount * reward.chance;
+	}
+	const low = reward.whole ? Math.round(Math.min(reward.min, reward.max)) : Math.min(reward.min, reward.max);
+	const high = reward.whole ? Math.round(Math.max(reward.min, reward.max)) : Math.max(reward.min, reward.max);
+	return (low + high) / 2 * reward.chance;
+}
+
+/**
+ * What a base gains and spends in a day, on average, of each resource and of people: active projects' rewards spread over
+ * their days (a 10-day project giving 10 counts 1 a day), the food everyone eats, and any other flows given, such as
+ * supply routes ({name, amounts: {supplies: -0.5}} per day). Each entry lists its sources by name.
+ */
+export function dailyFlow(data, rules = defaultRules(data), others = []) {
+	const flow = Object.fromEntries([...RESOURCES, "people"].map(key => [key, { gain: 0, spend: 0, net: 0, sources: [] }]));
+	const add = (key, name, amount) => {
+		if (!flow[key] || !amount) {
+			return;
+		}
+		const entry = flow[key];
+		const source = entry.sources.find(item => item.name === name);
+		if (source) {
+			source.amount += amount;
+		} else {
+			entry.sources.push({ name, amount });
+		}
+	};
+	for (const project of data.projects) {
+		if (project.status !== "active") {
+			continue;
+		}
+		for (const reward of project.rewards) {
+			const key = RESOURCES.includes(reward.target) ? reward.target : reward.target.startsWith("group:") ? "people" : null;
+			if (!key) {
+				continue;
+			}
+			const amount = averageAmount(reward) * peopleShare(project, reward) * rules.yield[key] / Math.max(project.days, 1);
+			add(key, project.name, amount);
+		}
+	}
+	add("supplies", "upkeep", -getPopulation(data, { upkeep: rules.upkeep }).upkeep);
+	for (const { name, amounts } of others) {
+		for (const [key, amount] of Object.entries(amounts)) {
+			add(key, name, amount);
+		}
+	}
+	for (const entry of Object.values(flow)) {
+		// A project that turns one group into another (−10 smugglers, +10 fighters) changes nobody's count.
+		entry.sources = entry.sources.map(source => ({ ...source, amount: round(source.amount) })).filter(source => source.amount);
+		entry.gain = round(sum(entry.sources.filter(source => source.amount > 0).map(source => source.amount)));
+		entry.spend = round(-sum(entry.sources.filter(source => source.amount < 0).map(source => source.amount)));
+		entry.net = round(entry.gain - entry.spend);
+	}
+	return flow;
+}
+
 /** Whole days the supplies last at the current upkeep, or null when nobody eats. */
 export function foodDays(data, rules = defaultRules(data)) {
 	const { upkeep } = getPopulation(data, { upkeep: rules.upkeep });

@@ -9,6 +9,7 @@
 				<input type="number" name="system.resources.{{key}}.max" value="{{max}}" min="0" step="any" placeholder="∞" data-tooltip="MIST_ORG.Overview.Capacity">
 			</div>
 			{{#if percent includeZero=true}}<div class="mist-org-bar"><span style="width: {{percent}}%"></span></div>{{/if}}
+			{{#if flow}}<div class="mist-org-flow {{#if flow.negative}}negative{{/if}}" data-tooltip-html="{{flow.tooltip}}"><span class="gain">+{{flow.gain}}</span> <span class="spend">−{{flow.spend}}</span> <span class="net">{{flow.net}} {{localize "MIST_ORG.Flow.PerDay"}}</span></div>{{/if}}
 		</div>
 		{{/each}}
 		<div class="mist-org-card {{#if people.short}}negative{{/if}}">
@@ -23,6 +24,7 @@
 				<li>{{localize "MIST_ORG.People.Working"}}: <strong>{{people.working}}</strong></li>
 				<li>{{localize "MIST_ORG.People.Free"}}: <strong>{{people.free}}</strong></li>
 			</ul>
+			{{#if people.flow}}<div class="mist-org-flow {{#if people.flow.negative}}negative{{/if}}" data-tooltip-html="{{people.flow.tooltip}}"><span class="gain">+{{people.flow.gain}}</span> <span class="spend">−{{people.flow.spend}}</span> <span class="net">{{people.flow.net}} {{localize "MIST_ORG.Flow.PerDay"}}</span></div>{{/if}}
 		</div>
 	</div>
 

@@ -309,6 +309,10 @@
 			},
 			"Hint": "Effects change how a place works: food, what projects bring, capacities. A headquarters' effects reach every base of its network.",
 			"FromFeatures": "From features"
+		},
+		"Flow": {
+			"Title": "Per day, on average",
+			"PerDay": "/ day"
 		}
 	}
 }

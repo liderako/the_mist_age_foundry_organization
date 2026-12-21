@@ -802,3 +802,28 @@
 	width: auto;
 	justify-self: start;
 }
+
+/* Gained and spent per day */
+.mist-org-flow {
+	font-size: var(--font-size-12, 12px);
+	text-align: center;
+	white-space: nowrap;
+	cursor: help;
+}
+
+.mist-org-flow .gain {
+	color: light-dark(#2e7d32, #7fd17f);
+}
+
+.mist-org-flow .spend {
+	color: light-dark(#a8261b, #e5574a);
+}
+
+.mist-org-flow .net {
+	opacity: 0.8;
+}
+
+.mist-org-flow.negative .net {
+	color: light-dark(#a8261b, #e5574a);
+	opacity: 1;
+}
