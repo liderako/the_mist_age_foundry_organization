@@ -188,12 +188,16 @@ export class OrganizationSheet extends HandlebarsApplicationMixin(foundry.applic
 			const per = reward.per > 0 ? ` ${localize("Reward.PerText", { per: reward.per })}` : "";
 			return `${amount} ${target}${per}${chance}`;
 		});
+		const costText = (cost, per) => {
+			const amounts = RESOURCES.filter(key => cost[key]).map(key => `${cost[key]} ${resourceLabel(key)}`).join(", ");
+			return amounts && per > 0 ? `${amounts} ${localize("Reward.PerText", { per })}` : amounts;
+		};
 		return {
 			...project,
 			ongoing: project.days === 0,
 			percent: project.days ? Math.min(100, Math.round(project.progress / project.days * 100)) : 0,
-			cost: RESOURCES.filter(key => project.cost[key]).map(key => `${project.cost[key]} ${resourceLabel(key)}`).join(", ")
-				+ (project.costPer > 0 && RESOURCES.some(key => project.cost[key]) ? ` ${localize("Reward.PerText", { per: project.costPer })}` : ""),
+			cost: costText(project.cost, project.costPer),
+			dailyCost: costText(project.dailyCost, project.dailyCostPer),
 			rewards: rewards.join(", "),
 			assigned,
 			// An active project occupies its required workers even when nobody is named for them yet.

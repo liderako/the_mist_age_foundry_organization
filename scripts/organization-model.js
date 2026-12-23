@@ -81,6 +81,9 @@ export function defineOrganizationModel() {
 					// 0: the cost as it is; N: the cost for every N people starting the project, so 1 per 10 people is 3
 					// with 30 of them.
 					costPer: number({ min: 0 }),
+					// Paid every day the project is active, on its last day too; per N people working on it, like costPer.
+					dailyCost: new fields.SchemaField(Object.fromEntries(RESOURCES.map(key => [key, number({ min: 0 })]))),
+					dailyCostPer: number({ min: 0 }),
 					workers: count(),
 					assigned: new fields.SchemaField({
 						groups: new fields.ArrayField(new fields.SchemaField({ id: new fields.StringField(), count: count() })),

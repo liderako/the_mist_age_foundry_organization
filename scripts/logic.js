@@ -72,6 +72,12 @@ export function projectCost(project, assigned = project.assigned) {
 	return Object.fromEntries(RESOURCES.map(key => [key, round(project.cost[key] * share)]));
 }
 
+/** What a project costs for one day of work: its daily cost as it is, or for every "dailyCostPer" people on it. */
+export function projectDailyCost(project) {
+	const share = project.dailyCostPer > 0 ? assignedCount(project) / project.dailyCostPer : 1;
+	return Object.fromEntries(RESOURCES.map(key => [key, round((project.dailyCost?.[key] ?? 0) * share)]));
+}
+
 /** Resources a project lacks to start: {materials: 1.5} when 1.5 more materials are needed. */
 export function getShortfalls(data, project, assigned = project.assigned) {
 	const shortfalls = {};
@@ -115,6 +121,16 @@ function addGain(report, projectId, target, amount) {
 	const yields = report.yields[projectId] ??= {};
 	yields[target] = round((yields[target] ?? 0) + amount);
 	report.gains[target] = round((report.gains[target] ?? 0) + amount);
+}
+
+/** Takes a project's cost for the day; like food, a stockpile may go below zero. */
+function payDailyCost(data, project, report) {
+	for (const [key, amount] of Object.entries(projectDailyCost(project))) {
+		if (amount > 0) {
+			data.resources[key].value = round(data.resources[key].value - amount);
+			addGain(report, project.id, key, -amount);
+		}
+	}
 }
 
 /** How many times a reward is given: once, or once for every "per" people working on the project. */
@@ -201,10 +217,10 @@ function grantRewards(data, project, random, report, rules) {
 }
 
 /**
- * Lets days pass for an organization. Each day every active project advances by a day; when it has worked its days it
- * gives its rewards, then starts over if it repeats or is completed, freeing its workers and unlocking the projects it
- * opens. At the end of each day everyone eats the upkeep in supplies. Returns new data and a report of what happened.
- * The rules give the values after active effects (see defaultRules).
+ * Lets days pass for an organization. Each day every active project pays its daily cost and advances by a day; when it
+ * has worked its days it gives its rewards, then starts over if it repeats or is completed, freeing its workers and
+ * unlocking the projects it opens. At the end of each day everyone eats the upkeep in supplies. Returns new
+ * data and a report of what happened. The rules give the values after active effects (see defaultRules).
  */
 export function advanceDays(source, days, random = Math.random, rules = defaultRules(source)) {
 	const data = structuredClone(source);
@@ -214,6 +230,7 @@ export function advanceDays(source, days, random = Math.random, rules = defaultR
 			if (project.status !== "active") {
 				continue;
 			}
+			payDailyCost(data, project, report);
 			project.progress += 1;
 			if (project.progress < Math.max(project.days, 1)) {
 				continue;
@@ -282,8 +299,8 @@ function averageAmount(reward) {
 
 /**
  * What a base gains and spends in a day, on average, of each resource and of people: active projects' rewards spread over
- * their days (a 10-day project giving 10 counts 1 a day), the food everyone eats, and any other flows given, such as
- * supply routes ({name, amounts: {supplies: -0.5}} per day). Each entry lists its sources by name.
+ * their days (a 10-day project giving 10 counts 1 a day), their daily costs, the food everyone
+ * eats, and any other flows given, such as supply routes ({name, amounts: {supplies: -0.5}} per day). Each entry lists its sources by name.
  */
 export function dailyFlow(data, rules = defaultRules(data), others = []) {
 	const flow = Object.fromEntries([...RESOURCES, "people"].map(key => [key, { gain: 0, spend: 0, net: 0, sources: [] }]));
@@ -302,6 +319,9 @@ export function dailyFlow(data, rules = defaultRules(data), others = []) {
 	for (const project of data.projects) {
 		if (project.status !== "active") {
 			continue;
+		}
+		for (const [key, amount] of Object.entries(projectDailyCost(project))) {
+			add(key, project.name, -amount);
 		}
 		for (const reward of project.rewards) {
 			const key = RESOURCES.includes(reward.target) ? reward.target : reward.target.startsWith("group:") ? "people" : null;

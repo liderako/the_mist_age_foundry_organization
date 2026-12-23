@@ -26,6 +26,7 @@
 				{{/if}}
 				<dl>
 					{{#if cost}}<dt>{{localize "MIST_ORG.Project.Cost"}}</dt><dd>{{cost}}</dd>{{/if}}
+					{{#if dailyCost}}<dt>{{localize "MIST_ORG.Project.DailyCost"}}</dt><dd>{{dailyCost}}</dd>{{/if}}
 					{{#if (or workers assigned)}}
 					<dt>{{localize "MIST_ORG.Project.Workers"}}</dt>
 					<dd>

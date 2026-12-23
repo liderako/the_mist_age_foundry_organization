@@ -71,6 +71,26 @@
 	</fieldset>
 
 	<fieldset>
+		<legend>{{localize "MIST_ORG.Project.DailyCost"}}</legend>
+		<p class="hint">{{localize "MIST_ORG.Project.DailyCostHint"}}</p>
+		{{#each dailyCosts}}
+		<div class="form-group">
+			<label>{{label}}</label>
+			<div class="form-fields">
+				<input type="number" name="dailyCost.{{key}}" value="{{value}}" min="0" step="any">
+			</div>
+		</div>
+		{{/each}}
+		<div class="form-group">
+			<label>{{localize "MIST_ORG.Project.CostPer"}}</label>
+			<div class="form-fields">
+				<input type="number" name="dailyCostPer" value="{{project.dailyCostPer}}" min="0" step="1">
+			</div>
+			<p class="hint">{{localize "MIST_ORG.Project.DailyCostPerHint"}}</p>
+		</div>
+	</fieldset>
+
+	<fieldset>
 		<legend>{{localize "MIST_ORG.Project.Rewards"}}</legend>
 		<p class="hint">{{localize "MIST_ORG.Project.RewardsHint"}}</p>
 		{{#each rewards}}

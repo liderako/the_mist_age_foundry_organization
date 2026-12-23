@@ -60,6 +60,7 @@ export class ProjectConfig extends HandlebarsApplicationMixin(ApplicationV2) {
 			project,
 			statuses: PROJECT_STATUSES.map(status => ({ value: status, label: game.i18n.localize(`MIST_ORG.Status.${status}`), selected: status === project.status })),
 			costs: RESOURCES.map(key => ({ key, label: resourceLabel(key), value: project.cost[key] })),
+			dailyCosts: RESOURCES.map(key => ({ key, label: resourceLabel(key), value: project.dailyCost[key] })),
 			rewards: project.rewards.map((reward, index) => ({
 				...reward,
 				index,
@@ -114,6 +115,8 @@ export class ProjectConfig extends HandlebarsApplicationMixin(ApplicationV2) {
 			description: data.description ?? project.description,
 			cost: Object.fromEntries(RESOURCES.map(key => [key, Math.max(0, number(data.cost?.[key]))])),
 			costPer: Math.max(0, number(data.costPer)),
+			dailyCost: Object.fromEntries(RESOURCES.map(key => [key, Math.max(0, number(data.dailyCost?.[key]))])),
+			dailyCostPer: Math.max(0, number(data.dailyCostPer)),
 			rewards: Object.entries(data.rewards ?? {}).sort(([a], [b]) => Number(a) - Number(b)).map(([, reward]) => ({
 				target: reward.target,
 				mode: reward.mode,
